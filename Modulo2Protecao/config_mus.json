@@ -1,0 +1,14 @@
+{
+  "porta": 333,
+  "timeoutWatchdogMs": 3000,
+  "padrao": {
+    "curva": "NormalInversa",
+    "pickup51": 15.0,
+    "dial": 0.5,
+    "pickup50": 50.0,
+    "tempoResetMs": 1000
+  },
+  "mus": {
+    "1": { "curva": "NormalInversa", "pickup51": 15.0, "dial": 0.5, "pickup50": 50.0, "tempoResetMs": 1000 }
+  }
+}

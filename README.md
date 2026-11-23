@@ -35,12 +35,34 @@ O Módulo 2 aceita dois formatos de medida:
 - formato do grupo (TR-01): `idMU`, `numPct`, `timpeStamping`, `medidas: [{"fase":"A","corrente":...}, ...]`
 - formato do mockup 1b: `idDispositivo`, `numPacote`, `Ia`, `Ib`, `Ic`
 
+## Como abrir
+
+1. Abra `Modulo2Protecao.sln` no Visual Studio 2022 (carga ".NET desktop").
+2. Na primeira compilação o NuGet baixa o `Newtonsoft.Json` sozinho.
+3. Rode (F5), escolha a porta e clique em **Iniciar**.
+   - Porta do grupo: **333**. O mockup da prática 3 envia na **12345**: para testar com ele, troque a porta na tela.
+
+## Estrutura do código
+
+| Arquivo | O que faz |
+|---|---|
+| `Rede/ComunicacaoUdp.cs` | Socket UDP: thread receptora e envio em broadcast |
+| `Rede/ParserMedicao.cs` | Lê 99/1 e 99/2 nos dois formatos; descarta inválidos e pacotes de outros módulos |
+| `Rede/Pacotes.cs` | Monta 102/1 e 100/10 |
+| `Protecao/GerenciadorMUs.cs` | Despachante (MU nova → thread nova) e watchdog de 3 s |
+| `Protecao/ThreadMU.cs` | Thread e fila de cada MU; envia os pacotes |
+| `Protecao/ProtecaoMU.cs` | Máquina de estados das funções 50/51 (sem rede, fácil de testar) |
+| `Protecao/CurvasIEC.cs` | Fórmula das curvas IEC 60255 |
+| `Configuracao/*` | Parâmetros por MU e `config_mus.json` |
+| `FormPrincipal.cs` | Tela: MUs, parâmetros e log (só lê; não entra no caminho do trip) |
+
 ## Etapas de implementação
 
-- [ ] Recepção UDP na porta 333 e leitura dos dois formatos
-- [ ] Uma thread por MU + watchdog de 3 s
-- [ ] Função 50 e envio do 102/1 `INICIO`
-- [ ] Envio do 100/10 e do 102/1 `FIM`
-- [ ] Função 51 com curvas IEC 60255
-- [ ] Tela de parâmetros por MU (`config_mus.json`)
-- [ ] Testes CT-01 a CT-06
+- [x] Recepção UDP na porta 333 e leitura dos dois formatos
+- [x] Uma thread por MU + watchdog de 3 s
+- [x] Função 50 e envio do 102/1 `INICIO`
+- [x] Envio do 100/10 e do 102/1 `FIM`
+- [x] Função 51 com curvas IEC 60255 (25 A / Ip 15 A / TD 0,5 NI → ~6,8 s)
+- [x] Tela de parâmetros por MU (`config_mus.json`)
+- [ ] Testar com o mockup e com os módulos dos colegas (CT-01 a CT-06)
+- [ ] Gráfico de corrente por MU (opcional)
