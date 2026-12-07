@@ -7,6 +7,7 @@ executa as funções de proteção ANSI 50 (instantânea) e ANSI 51 (temporizada
 curvas IEC 60255) e avisa os outros módulos quando há curto.
 
 O relatório técnico completo está em [`docs/Relatorio_Tecnico_Modulo2.pdf`](docs/Relatorio_Tecnico_Modulo2.pdf).
+As fontes (o `.docx` atual, as figuras e os scripts que as geram) estão em [`docs/relatorio/`](docs/relatorio/).
 
 ## Tecnologia
 
