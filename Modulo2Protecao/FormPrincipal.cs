@@ -139,11 +139,12 @@ namespace Modulo2Protecao
         {
             try
             {
-                rede = new ComunicacaoUdp((int)numPorta.Value);
+                rede = new ComunicacaoUdp((int)numPorta.Value, config.enderecoBroadcast);
                 gerenciador = new GerenciadorMUs(config, rede);
                 btnIniciar.Text = "Parar";
                 numPorta.Enabled = false;
                 Log.Info($"Escutando UDP broadcast na porta {rede.Porta}.");
+                Log.Info($"Enviando broadcast para {rede.DescricaoDestino}.");
             }
             catch (Exception ex)
             {

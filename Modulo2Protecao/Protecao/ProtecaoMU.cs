@@ -35,6 +35,9 @@ namespace Modulo2Protecao.Protecao
 
         public string TipoFalhaAtiva { get; private set; }
 
+        /// <summary>Fase que causou o trip; o FIM repete essa fase para casar com o INICIO.</summary>
+        public string FaseAtiva { get; private set; }
+
         private double ultimoMs = double.NaN;
 
         /// <summary>delta_t máximo aceito entre pacotes (evita salto após perda de pacotes).</summary>
@@ -55,6 +58,7 @@ namespace Modulo2Protecao.Protecao
                 {
                     acao.enviarFim = true;
                     acao.tipoFalha = TipoFalhaAtiva;
+                    acao.fase = FaseAtiva; // a fase de maior corrente agora é aleatória (todas ~nominais)
                     Resetar();
                 }
                 return acao;
@@ -92,6 +96,7 @@ namespace Modulo2Protecao.Protecao
         {
             Estado = EstadoProtecao.Trip;
             TipoFalhaAtiva = tipo;
+            FaseAtiva = acao.fase;
             Acumulador = 1.0;
             acao.enviarInicio = true;
             acao.tipoFalha = tipo;
@@ -103,6 +108,7 @@ namespace Modulo2Protecao.Protecao
             Estado = EstadoProtecao.Vigilancia;
             Acumulador = 0;
             TipoFalhaAtiva = null;
+            FaseAtiva = null;
         }
     }
 }

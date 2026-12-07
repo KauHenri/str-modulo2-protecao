@@ -136,7 +136,7 @@ namespace Modulo2Protecao.Protecao
             thread.Join(2000);
             if (protecao.Estado == EstadoProtecao.Trip)
             {
-                rede.EnviarBroadcast(Pacotes.Evento102(IdMU, protecao.TipoFalhaAtiva, false, "", 0));
+                rede.EnviarBroadcast(Pacotes.Evento102(IdMU, protecao.TipoFalhaAtiva, false, protecao.FaseAtiva, 0));
                 Log.Info($"MU {IdMU}: desconectou durante o trip. 102/1 FIM enviado.");
             }
             fila.Dispose();

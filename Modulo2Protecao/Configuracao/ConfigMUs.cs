@@ -15,6 +15,9 @@ namespace Modulo2Protecao.Configuracao
     {
         public int porta { get; set; } = 333;
         public int timeoutWatchdogMs { get; set; } = 3000;
+
+        /// <summary>Broadcast dos envios (ex.: "10.10.127.255"). Vazio = calcula pela rede física.</summary>
+        public string enderecoBroadcast { get; set; } = "";
         public ParametrosProtecao padrao { get; set; } = new ParametrosProtecao();
         public Dictionary<int, ParametrosProtecao> mus { get; set; } = new Dictionary<int, ParametrosProtecao>();
 
