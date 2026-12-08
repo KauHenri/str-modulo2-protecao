@@ -12,3 +12,8 @@ packages/
 *.cache
 *.log
 TestResults/
+
+# Materiais de estudo e relatorios dos colegas: so locais
+materiais/*
+# Exceto os mockups (so o codigo-fonte; bin/obj/packages continuam ignorados)
+!materiais/mockups/
