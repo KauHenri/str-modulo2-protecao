@@ -79,9 +79,9 @@ namespace Pratica2
             // Ajuste local: permite abrir o Modulo 2 no mesmo PC e na mesma porta
             usocketConexaoUDPModulo1.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
             usocketConexaoUDPModulo1.EnableBroadcast = true;
-            usocketConexaoUDPModulo1.Client.Bind(new IPEndPoint(IPAddress.Any, 12345));
-            ipConexaoRecebimentoUDPModulo1 = new IPEndPoint(IPAddress.Any, 12345);
-            ipConexaoEnvioUDPModulo1 = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 12345);
+            usocketConexaoUDPModulo1.Client.Bind(new IPEndPoint(IPAddress.Any, 333));
+            ipConexaoRecebimentoUDPModulo1 = new IPEndPoint(IPAddress.Any, 333);
+            ipConexaoEnvioUDPModulo1 = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 333);
             //textBoxRecepcaoConexao.Text = textBoxRecepcaoConexao.Text + "UDP CONECTADO !!!" + Environment.NewLine;
             threadRecebimentosPacotesModulo1 = new Thread(RecebimentoPacotesUDPModulo1);
             threadRecebimentosPacotesModulo1.Start();
