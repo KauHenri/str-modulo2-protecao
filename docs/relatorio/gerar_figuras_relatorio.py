@@ -24,8 +24,8 @@ CLR_BG = "#F8FAFC"          # Fundo Suave
 CLR_BOX_BG = "#FFFFFF"
 
 # Ajustes padrão do Módulo 2 (config_mus.json), na escala do Módulo 1 com ESP.
-# Usados nas Figuras 4 e 5. Testes de 07/12/2026: ~1 A normal, curto de 4 a 8 A.
-PICKUP_F51 = 2.0   # A
+# Usados nas Figuras 4 e 5. ESP do Módulo 1: ~0,3 A nominal, curto de 4 a 8 A.
+PICKUP_F51 = 1.0   # A
 PICKUP_F50 = 3.0   # A
 CORRENTE_CURTO_EXEMPLO = 6.0   # A (Cenário 2 / CT-02)
 
@@ -333,7 +333,7 @@ def gerar_figura4_curvas():
     ax.plot(I_mult, t_vi, label='IEC Muito Inversa (VI) — k=13.5, \u03b1=1.0', color='#D35400', lw=2.5, linestyle='--')
     ax.plot(I_mult, t_ei, label='IEC Extremamente Inversa (EI) — k=80.0, \u03b1=2.0', color='#C0392B', lw=2.5, linestyle='-.')
 
-    # ANSI 50 Patamar Instantâneo em Ip,50 / Ip,51 (padrão do config_mus.json: 3 A / 2 A = 1.5x Ip)
+    # ANSI 50 Patamar Instantâneo em Ip,50 / Ip,51 (padrão do config_mus.json: 3 A / 1 A = 3x Ip)
     m50 = PICKUP_F50 / PICKUP_F51
     ax.plot([m50, m50], [0.008, td * (0.14 / (m50**0.02 - 1.0))], color='#27AE60', lw=2.2, linestyle=':')
     ax.plot([m50, 20.0], [0.008, 0.008], label='Patamar Instantâneo ANSI 50 (t < 10 ms)', color='#27AE60', lw=2.8)

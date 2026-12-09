@@ -4,12 +4,12 @@
   "enderecoBroadcast": "",
   "padrao": {
     "curva": "NormalInversa",
-    "pickup51": 2.0,
+    "pickup51": 1.0,
     "dial": 0.5,
     "pickup50": 3.0,
     "tempoResetMs": 1000
   },
   "mus": {
-    "1": { "curva": "NormalInversa", "pickup51": 2.0, "dial": 0.5, "pickup50": 3.0, "tempoResetMs": 1000 }
+    "1": { "curva": "NormalInversa", "pickup51": 1.0, "dial": 0.5, "pickup50": 3.0, "tempoResetMs": 1000 }
   }
 }

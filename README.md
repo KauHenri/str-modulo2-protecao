@@ -55,17 +55,17 @@ O Módulo 2 aceita dois formatos de medida:
 
 ## Parâmetros padrão (`config_mus.json`)
 
-Na escala do ESP do Módulo 1 (≈ 1 A normal, 4 a 8 A no curto):
+Na escala do ESP do Módulo 1 (≈ 0,3 A nominal, 4 a 8 A no curto):
 
 | Parâmetro | Valor |
 |---|---|
-| Pickup F51 | 2 A |
+| Pickup F51 | 1 A |
 | Pickup F50 | 3 A |
 | Curva / Dial | Normal Inversa / 0,5 |
 | Reset F51 | 1000 ms |
 | Watchdog | 3 s sem pacotes |
 
-Exemplo da F51: 2,5 A → trip em ≈ 15,6 s. Os parâmetros podem ser diferentes para cada MU.
+Exemplo da F51: 2 A → trip em ≈ 5,0 s. Os parâmetros podem ser diferentes para cada MU.
 
 ## Como compilar
 
@@ -96,7 +96,7 @@ porta 333 e `ReuseAddress` no socket (para rodar no mesmo PC que o Módulo 2).
 - [x] Uma thread por MU + watchdog de 3 s
 - [x] Função 50 e envio do 102/1 `INICIO`
 - [x] Envio do 100/10 e do 102/1 `FIM`
-- [x] Função 51 com curvas IEC 60255 (2,5 A / Ip 2 A / TD 0,5 NI → ~15,6 s)
+- [x] Função 51 com curvas IEC 60255 (2 A / Ip 1 A / TD 0,5 NI → ~5,0 s)
 - [x] Tela de parâmetros por MU (`config_mus.json`)
 - [x] Testes com o mockup (F50, F51, FIM, watchdog, várias MUs; latência do trip 0,3–0,8 ms)
 - [x] Teste integrado em 07/12/2026 com o Módulo 1 (ESP) e o Módulo 6 na rede Wi-Fi: o relé abriu (CT-01, CT-02, CT-05)

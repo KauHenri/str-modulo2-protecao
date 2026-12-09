@@ -5,7 +5,7 @@ namespace Modulo2Protecao.Protecao
 {
     /// <summary>
     /// Curvas de tempo inverso da IEC 60255-151:  t = TD * k / ((I/Ip)^alfa - 1)
-    /// Ex.: Normal Inversa, Ip = 15 A, TD = 0,5, I = 25 A  ->  t ≈ 6,81 s.
+    /// Ex.: Normal Inversa, Ip = 1 A, TD = 0,5, I = 2 A  ->  t ≈ 5,0 s.
     /// </summary>
     public static class CurvasIEC
     {

@@ -13,7 +13,7 @@ namespace Modulo2Protecao.Configuracao
         public TipoCurva curva { get; set; } = TipoCurva.NormalInversa;
 
         /// <summary>Pickup da F51 (A).</summary>
-        public double pickup51 { get; set; } = 2.0;
+        public double pickup51 { get; set; } = 1.0;
 
         /// <summary>Dial de tempo (TD) da F51.</summary>
         public double dial { get; set; } = 0.5;
