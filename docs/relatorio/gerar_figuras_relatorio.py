@@ -41,14 +41,14 @@ def gerar_figura1_topologia():
     ax.axis('off')
 
     # Título Principal (Grande e destacado)
-    ax.text(64, 70, "Topologia Distribuída da Subestação Inteligente (Barramento de Processo IEC 61850)", 
+    ax.text(64, 70, "Topologia Distribuída da Subestação Inteligente (Protótipo do Grupo em Rede Wi-Fi)", 
             ha='center', va='center', fontsize=14.5, fontweight='bold', color=CLR_PRIMARY)
 
     # 1. Merging Units (Módulo 1)
     mu_configs = [
-        (4, 45, "Módulo 1 (MU_01)", "Alimentador Bay 01\nTaxa: 100ms / 1ms"),
-        (4, 29, "Módulo 1 (MU_02)", "Alimentador Bay 02\nTaxa: 100ms / 1ms"),
-        (4, 13, "Módulo 1 (MU_0N)", "Alimentador Bay 0N\nTaxa: 100ms / 1ms")
+        (4, 45, "Módulo 1 (MU_01)", "Alimentador Bay 01\nTaxa: 50ms / 1ms"),
+        (4, 29, "Módulo 1 (MU_02)", "Alimentador Bay 02\nTaxa: 50ms / 1ms"),
+        (4, 13, "Módulo 1 (MU_0N)", "Alimentador Bay 0N\nTaxa: 50ms / 1ms")
     ]
     for x, y, t1, t2 in mu_configs:
         rect = patches.FancyBboxPatch((x, y), 22, 12.5, boxstyle="round,pad=0.5", 
@@ -57,13 +57,13 @@ def gerar_figura1_topologia():
         ax.text(x + 11, y + 8.2, t1, ha='center', va='center', fontsize=10.5, fontweight='bold', color=CLR_PRIMARY)
         ax.text(x + 11, y + 4.0, t2, ha='center', va='center', fontsize=8.8, color=CLR_SECONDARY)
 
-    # 2. Switch Central L3
+    # 2. Rede Wi-Fi do laboratório (no lugar do switch Ethernet L3 de uma subestação real)
     # Posicionado de y=9 a 63 (altura 54)
     sw_rect = patches.FancyBboxPatch((37, 9), 25, 54, boxstyle="round,pad=0.5", 
                                      linewidth=2.2, edgecolor=CLR_SECONDARY, facecolor=CLR_SECONDARY)
     ax.add_patch(sw_rect)
-    ax.text(49.5, 59.2, "SWITCH ETHERNET L3", ha='center', va='center', fontsize=11.5, fontweight='bold', color="#FFFFFF")
-    ax.text(49.5, 55.2, "(Barramento de Processo)", ha='center', va='center', fontsize=9.2, color="#AED6F1")
+    ax.text(49.5, 59.2, "REDE WI-FI", ha='center', va='center', fontsize=11.5, fontweight='bold', color="#FFFFFF")
+    ax.text(49.5, 55.2, "(Roteador do Laboratório)", ha='center', va='center', fontsize=9.2, color="#AED6F1")
 
     # Portas do switch perfeitamente alinhadas com as MUs
     port_ys = [51.25, 35.25, 19.25]
@@ -74,9 +74,9 @@ def gerar_figura1_topologia():
 
     # Bullets do Switch posicionados à direita das portas
     sw_bullets = [
-        "• VLAN de Processo",
-        "• Tráfego UDP Multicast",
-        "• Latência Switch < 1ms",
+        "• Mesma Sub-rede (Broadcast)",
+        "• Tráfego UDP Porta 333",
+        "• Latência Variável (Jitter)",
         "• Sem overhead TCP"
     ]
     for b_idx, bullet in enumerate(sw_bullets):
@@ -87,7 +87,7 @@ def gerar_figura1_topologia():
         sy = port_ys[i]
         ax.annotate("", xy=(37.5, sy), xytext=(26, sy),
                     arrowprops=dict(arrowstyle="->", color=CLR_PRIMARY, lw=1.8))
-        ax.text(31.5, sy + 1.6, "UDP (Ia,Ib,Ic)", ha='center', va='bottom', fontsize=8.5, color=CLR_PRIMARY, fontweight='bold')
+        ax.text(31.5, sy + 1.6, "99/1 · 99/2", ha='center', va='bottom', fontsize=8.5, color=CLR_PRIMARY, fontweight='bold')
 
     # 3. Módulo 2 (Relé IED)
     m2_rect = patches.FancyBboxPatch((72, 26), 52, 36, boxstyle="round,pad=0.6", 
@@ -97,12 +97,12 @@ def gerar_figura1_topologia():
     ax.text(98, 53.2, "Sistema de Proteção e Identificação de Curto (STR)", ha='center', va='center', fontsize=9.5, color=CLR_SECONDARY)
 
     m2_bullets = [
-        "• Recepção UDP Socket Multicast/Broadcast (Portas 5000/5001)",
+        "• Recepção UDP Socket Multicast/Broadcast (Porta 333)",
         "• Autodescoberta Dinâmica de MUs e Despacho Atômico",
         "• Proteção Instantânea ANSI 50 (Decisão < 5 ms)",
         "• Proteção Temporizada ANSI 51 (Curvas Inversas IEC 60255)",
         "• Watchdog Supervisor com Timeout de 3,0 segundos",
-        "• Emissão de Datagrama de TRIP em Broadcast (Porta 5002)"
+        "• Emissão de Datagrama de TRIP em Broadcast (Porta 333)"
     ]
     for b_idx, bullet in enumerate(m2_bullets):
         ax.text(75, 47.5 - b_idx * 3.7, bullet, ha='left', va='center', fontsize=9.0, color=CLR_BODY)
@@ -124,8 +124,8 @@ def gerar_figura1_topologia():
     m3_rect = patches.FancyBboxPatch((99, 4), 26, 14, boxstyle="round,pad=0.5", 
                                      linewidth=2.0, edgecolor=CLR_SUCCESS, facecolor="#EAFAF1")
     ax.add_patch(m3_rect)
-    ax.text(112, 13.5, "Módulo 3: SCADA / IHM", ha='center', va='center', fontsize=10.5, fontweight='bold', color=CLR_SUCCESS)
-    ax.text(112, 8.0, "Supervisório Gráfico IHM\nAlarmes e Séries Históricas", ha='center', va='center', fontsize=8.8, color=CLR_SECONDARY)
+    ax.text(112, 13.5, "Módulos 3 e 4", ha='center', va='center', fontsize=10.5, fontweight='bold', color=CLR_SUCCESS)
+    ax.text(112, 8.0, "SCADA / IHM: Alarmes e SOE\nFiltros: PCT_mod2 = trip", ha='center', va='center', fontsize=8.8, color=CLR_SECONDARY)
 
     # Setas de Saída limpas
     ax.annotate("", xy=(81, 18), xytext=(81, 26),
@@ -435,8 +435,8 @@ def gerar_figura5_sequencia_str():
 if __name__ == "__main__":
     # Uso: python gerar_figuras_relatorio.py        -> gera as 5 figuras
     #      python gerar_figuras_relatorio.py 4 5    -> gera só as figuras 4 e 5
-    # As figuras 1 e 2 do relatório atual foram editadas depois deste script;
-    # para não sobrescrevê-las, regere só as que mudarem.
+    # A figura 1 foi sincronizada com o relatório em 08/12 (rede Wi-Fi, porta 333, Módulos 3 e 4).
+    # A figura 2 do relatório foi editada depois deste script: não a regere.
     import sys
     geradores = {"1": gerar_figura1_topologia, "2": gerar_figura2_arquitetura_threads,
                  "3": gerar_figura3_fsm, "4": gerar_figura4_curvas, "5": gerar_figura5_sequencia_str}
