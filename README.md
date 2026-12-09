@@ -9,32 +9,24 @@ curvas IEC 60255) e avisa os outros módulos quando há curto.
 O relatório técnico completo está em [`docs/Relatorio_Tecnico_Modulo2.pdf`](docs/Relatorio_Tecnico_Modulo2.pdf).
 As fontes (o `.docx` atual, as figuras e os scripts que as geram) estão em [`docs/relatorio/`](docs/relatorio/).
 
-## Executar sem compilar
+## Executáveis
 
-A pasta [`executaveis/`](executaveis/) tem os programas já compilados (Release). Basta abrir o `.exe`;
-precisa só do Windows 10 ou 11 (que já trazem o .NET Framework 4.8).
+Os programas já compilados (Release) estão na página de [Releases](../../releases) (`Modulo2_executaveis.zip`)
+e também na pasta [`executaveis/`](executaveis/). Rodam no Windows 10/11 sem instalar nada.
 
-| Programa | Arquivo | Para que serve |
-|---|---|---|
-| Módulo 2 | `executaveis/Modulo2/Modulo2Protecao.exe` | A proteção. Escolha a porta (333) e clique em **Iniciar**. |
-| Mockup 1b | `executaveis/Mockup1b/Pratica2.exe` | Simula várias MUs (cópia ajustada do mockup do professor). Envia na porta **333**. |
+| Programa | Arquivo |
+|---|---|
+| Módulo 2 | `Modulo2/Modulo2Protecao.exe` |
+| Mockup 1b (simulador de MUs, porta 333) | `Mockup1b/Pratica2.exe` |
 
-Cada pasta deve ser copiada inteira: o `.exe` precisa das `.dll` e, no Módulo 2, do `config_mus.json` ao lado.
-Se o Windows perguntar sobre o firewall, permita em redes privadas.
-
-Teste rápido no mesmo PC: abra o Módulo 2 (porta 333, **Iniciar**); no mockup, adicione uma MU
-(código 1, frequência 50 ms, corrente 1, curto 200), clique em **Iniciar envios** e depois mude a corrente da MU para 5:
-o log mostra o `TRIP ANSI_50` e o `102/1 INICIO`; voltando para 1, sai o `FIM`.
-
-> O mockup e o grupo usam a mesma porta 333. Não deixe o mockup enviando durante a rodada com os outros módulos:
-> os pacotes dele chegam a todos e um trip numa MU simulada vai para o relé do Módulo 6.
+O `.exe` precisa dos arquivos que estão na mesma pasta (`.dll` e, no Módulo 2, o `config_mus.json`).
 
 ## Tecnologia
 
 - C# / Windows Forms, .NET Framework 4.7.2 (Visual Studio 2022)
 - UDP broadcast, mensagens JSON, porta **333** (comum ao grupo)
-- Rede do protótipo: Wi-Fi do laboratório, todos na mesma sub-rede. O Módulo 2 envia pelo broadcast da sub-rede
-  da placa de rede física (ex.: `192.168.1.255`), escolhida sozinha ao iniciar; o endereço pode ser fixado no `config_mus.json`.
+- Rede do protótipo: Wi-Fi do laboratório. O envio usa o broadcast da sub-rede da placa de rede física
+  (ex.: `192.168.1.255`); o endereço pode ser fixado no `config_mus.json`.
 
 ## Pacotes (contrato com o grupo)
 
@@ -73,7 +65,7 @@ Na escala do ESP do Módulo 1 (≈ 1 A normal, 4 a 8 A no curto):
 | Reset F51 | 1000 ms |
 | Watchdog | 3 s sem pacotes |
 
-Exemplo da F51: 2,5 A com esses ajustes → trip em ≈ 15,6 s. Cada MU pode ter os seus parâmetros (painel da direita da tela).
+Exemplo da F51: 2,5 A → trip em ≈ 15,6 s. Os parâmetros podem ser diferentes para cada MU.
 
 ## Como compilar
 
@@ -81,8 +73,8 @@ Exemplo da F51: 2,5 A com esses ajustes → trip em ≈ 15,6 s. Cada MU pode ter
 2. Na primeira compilação o NuGet baixa o `Newtonsoft.Json` sozinho.
 3. Rode (F5), escolha a porta e clique em **Iniciar**.
 
-O código-fonte do mockup está em `materiais/mockups/mockup-modulo-1b/` (`Pratica2.sln`). Em relação ao original do professor,
-ele foi ajustado para abrir a porta com `ReuseAddress` (o Módulo 2 e o mockup podem rodar no mesmo PC) e para enviar na porta 333.
+O código-fonte do mockup está em `materiais/mockups/mockup-modulo-1b/` (`Pratica2.sln`). Mudanças em relação ao original:
+porta 333 e `ReuseAddress` no socket (para rodar no mesmo PC que o Módulo 2).
 
 ## Estrutura do código
 
